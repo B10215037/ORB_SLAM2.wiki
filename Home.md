@@ -16,7 +16,7 @@ sudo apt install python-rosinstall python-rosinstall-generator python-wstool bui
 
 ```sh
 sudo apt-get install libglew-dev
-cd XXX
+cd $MY_WORKSPACE
 git clone https://github.com/stevenlovegrove/Pangolin.git
 cd Pangolin
 mkdir build
@@ -28,8 +28,8 @@ cmake --build .
 # [Create ROS workspace](https://www.jianshu.com/p/dbf39b9e4617)
 
 ```sh
-mkdir -p ~/XXX/src
-cd ~/XXX
+mkdir -p $MY_CATKIN_WORKSPACE/src
+cd $MY_CATKIN_WORKSPACE
 catkin_make
 ```
 
@@ -41,4 +41,33 @@ git clone https://github.com/B10215037/ORB_SLAM2.git
 cd ORB_SLAM2
 chmod +x build.sh
 ./build.sh
+```
+
+# [Install CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+
+# [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
+
+## Install googletest 1.7
+
+```sh
+cd $MY_WORKSPACE
+git clone https://github.com/google/googletest.git
+cd googletest
+git checkout release-1.7.0
+mkdir build && cd build
+cmake ..
+make
+cd ..
+mkdir install
+cp -r include install
+cp build/*.a install
+```
+## Build the ROS node
+
+```sh
+cd $MY_CATKIN_WORKSPACE/src
+git clone https://github.com/uzh-rpg/rpg_open_remode.git
+cd ..
+source devel/setup.sh
+catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
 ```
