@@ -45,6 +45,13 @@ chmod +x build.sh
 
 # [Install CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 
+## [Install driver](https://blog.csdn.net/u010801439/article/details/80483036)
+
+```sh
+ubuntu-drivers devices
+sudo apt install nvidia-XXX
+```
+
 # [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
 
 ## Install googletest 1.7
