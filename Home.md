@@ -45,11 +45,14 @@ chmod +x build.sh
 
 # [Install CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 
-## [Install driver](https://blog.csdn.net/u010801439/article/details/80483036)
+## [Install driver](https://blog.csdn.net/qq_37935670/article/details/80377196)
+
+* Open BIOS to set supervisor password ([ACER](https://itsfoss.com/disable-secure-boot-in-acer/))
+* Disable secure boot
 
 ```sh
 ubuntu-drivers devices
-sudo apt install nvidia-XXX
+sudo ubuntu-drivers autoinstall
 ```
 
 # [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
