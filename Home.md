@@ -12,6 +12,14 @@ source ~/.bashrc
 sudo apt install python-rosinstall python-rosinstall-generator python-wstool build-essential
 ```
 
+# Set environment variables
+
+```sh
+echo "export MY_WORKSPACE=XXX" >> ~/.bashrc
+echo "export MY_CATKIN_WORKSPACE=XXX" >> ~/.bashrc
+```
+
+
 # [Build Pangolin for visualization and user interface](https://github.com/stevenlovegrove/Pangolin#required-dependencies)
 
 ```sh
@@ -65,7 +73,7 @@ git clone https://github.com/B10215037/ORB_SLAM2.git
 cd ORB_SLAM2
 chmod +x build.sh
 ./build.sh
-# echo "export ROS_PACKAGE_PATH=${ROS_PACKAGE_PATH}:$MY_CATKIN_WORKSPACE/src/ORB_SLAM2/Examples/ROS" >> ~/.bashrc
+# echo "export ROS_PACKAGE_PATH=\${ROS_PACKAGE_PATH}:$MY_CATKIN_WORKSPACE/src/ORB_SLAM2/Examples/ROS" >> ~/.bashrc
 chmod +x build_ros.sh
 ./build_ros.sh
 ```
@@ -80,7 +88,7 @@ roslaunch usb_cam usb_cam-test.launch
 rosrun ORB_SLAM2 Mono PATH_TO_VOCABULARY PATH_TO_SETTINGS_FILE
 ```
 
-# [Install CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+# Install CUDA
 
 ## [Install driver](https://blog.csdn.net/qq_37935670/article/details/80377196)
 
@@ -92,10 +100,19 @@ ubuntu-drivers devices
 sudo ubuntu-drivers autoinstall
 ```
 
-## [Install CUDA Toolkit (same as above CUDA link)](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+## Install CUDA Toolkit
 
-* Don't need to install driver again
-* Remember to use symbolic link, if forgetting, use [this](https://stackoverflow.com/questions/19980412/how-to-let-cmake-find-cuda)
+```sh
+sudo apt install nvidia-cuda-toolkit
+```
+
+## [Check CUDA toolkit and compatible driver versions](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html#major-components)
+
+```sh
+nvidia-smi
+cat /proc/driver/nvidia/version
+nvcc --version
+```
 
 # [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
 
@@ -114,11 +131,23 @@ mkdir install
 cp -r include install
 cp build/*.a install
 ```
-## Build the ROS node
+
+## [Build REMODE without ROS](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#build-without-ros)
+
+```sh
+cd $MY_WORKSPACE
+git clone https://github.com/ayushgaud/rpg_open_remode.git
+cd $MY_WORKSPACE/rpg_open_remode
+mkdir build && cd build
+cmake -DGTEST_ROOT=$MY_WORKSPACE/googletest/install -DBUILD_ROS_NODE=OFF ..
+make
+```
+
+## Build REMODE ROS node
 
 ```sh
 cd $MY_CATKIN_WORKSPACE/src
-git clone https://github.com/uzh-rpg/rpg_open_remode.git
+git clone https://github.com/ayushgaud/rpg_open_remode
 cd ..
 source devel/setup.sh
 # catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
