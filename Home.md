@@ -114,6 +114,36 @@ cat /proc/driver/nvidia/version
 nvcc --version
 ```
 
+# [Build SVO](https://github.com/uzh-rpg/rpg_svo/wiki/Installation:-ROS#vikit---some-useful-tools-that-we-need)
+
+## [Fix Sophus](https://blog.csdn.net/qq_40641575/article/details/81006349)
+
+```sh
+cd $MY_WORKSPACE
+git clone https://github.com/strasdat/Sophus.git
+cd Sophus
+git checkout a621ff
+mkdir build
+cd build
+cmake ..
+make
+```
+
+```sh
+cd $MY_WORKSPACE
+git clone https://github.com/uzh-rpg/fast.git
+cd fast
+mkdir build
+cd build
+cmake ..
+make
+cd $MY_CATKIN_WORKSPACE/src
+git clone https://github.com/uzh-rpg/rpg_vikit.git
+git clone https://github.com/uzh-rpg/rpg_svo.git
+cd ..
+catkin_make
+```
+
 # [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
 
 ## Install googletest 1.7
@@ -161,5 +191,5 @@ cd $MY_CATKIN_WORKSPACE/src
 git clone https://github.com/ayushgaud/rpg_open_remode
 cd ..
 source devel/setup.sh
-# catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
+catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
 ```
