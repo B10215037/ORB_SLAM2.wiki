@@ -143,6 +143,17 @@ cmake -DGTEST_ROOT=$MY_WORKSPACE/googletest/install -DBUILD_ROS_NODE=OFF ..
 make
 ```
 
+### [Test REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Test-REMODE)
+
+```sh
+cd $MY_WORKSPACE/rpg_open_remode
+wget http://rpg.ifi.uzh.ch/datasets/remode_test_data.zip
+unzip remode_test_data.zip
+export RMD_TEST_DATA_PATH=$MY_WORKSPACE/rpg_open_remode/test_data
+cd $MY_WORKSPACE/rpg_open_remode/bin
+./dataset_main
+```
+
 ## Build REMODE ROS node
 
 ```sh
