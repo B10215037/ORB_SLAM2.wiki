@@ -12,7 +12,7 @@ source ~/.bashrc
 sudo apt install python-rosinstall python-rosinstall-generator python-wstool build-essential
 ```
 
-# [Install Pangolin for visualization and user interface](https://github.com/stevenlovegrove/Pangolin#required-dependencies)
+# [Build Pangolin for visualization and user interface](https://github.com/stevenlovegrove/Pangolin#required-dependencies)
 
 ```sh
 sudo apt-get install libglew-dev
@@ -31,9 +31,33 @@ cmake --build .
 mkdir -p $MY_CATKIN_WORKSPACE/src
 cd $MY_CATKIN_WORKSPACE
 catkin_make
+echo "source $MY_CATKIN_WORKSPACE/devel/setup.bash" >> ~/.bashrc
 ```
 
-# [Install ORB-SLAM2](https://github.com/B10215037/ORB_SLAM2#ros-optional)
+# [(Optional) Build usb_cam](https://www.jianshu.com/p/dbf39b9e4617)
+
+```sh
+cd $MY_CATKIN_WORKSPACE/src
+git clone https://github.com/ros-drivers/usb_cam.git
+cd usb_cam
+mkdir build
+cd build
+cmake ..
+make
+sudo apt-get install v4l-utils
+```
+
+## [Run calibration](https://www.jianshu.com/p/dbf39b9e4617)
+
+```sh
+roscore
+
+roslaunch usb_cam usb_cam-test.launch
+
+rosrun camera_calibration cameracalibrator.py --size 8x6 --square 0.035 image:=/usb_cam/image_raw camera:=/usb_cam
+```
+
+# [Build ORB-SLAM2](https://github.com/B10215037/ORB_SLAM2#ros-optional)
 
 ```sh
 cd src
@@ -41,6 +65,19 @@ git clone https://github.com/B10215037/ORB_SLAM2.git
 cd ORB_SLAM2
 chmod +x build.sh
 ./build.sh
+# echo "export ROS_PACKAGE_PATH=${ROS_PACKAGE_PATH}:$MY_CATKIN_WORKSPACE/src/ORB_SLAM2/Examples/ROS" >> ~/.bashrc
+chmod +x build_ros.sh
+./build_ros.sh
+```
+
+## [Running Monocular Node](https://github.com/raulmur/ORB_SLAM2#running-monocular-node)
+
+```sh
+roscore
+
+roslaunch usb_cam usb_cam-test.launch
+
+rosrun ORB_SLAM2 Mono PATH_TO_VOCABULARY PATH_TO_SETTINGS_FILE
 ```
 
 # [Install CUDA](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
@@ -54,6 +91,11 @@ chmod +x build.sh
 ubuntu-drivers devices
 sudo ubuntu-drivers autoinstall
 ```
+
+## [Install CUDA Toolkit (same as above CUDA link)](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+
+* Don't need to install driver again
+* Remember to use symbolic link, if forgetting, use [this](https://stackoverflow.com/questions/19980412/how-to-let-cmake-find-cuda)
 
 # [Build REMODE](https://github.com/uzh-rpg/rpg_open_remode/wiki/Build-REMODE#dependencies)
 
@@ -79,5 +121,5 @@ cd $MY_CATKIN_WORKSPACE/src
 git clone https://github.com/uzh-rpg/rpg_open_remode.git
 cd ..
 source devel/setup.sh
-catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
+# catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
 ```
