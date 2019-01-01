@@ -195,3 +195,22 @@ cd ..
 source devel/setup.sh
 catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
 ```
+
+# Run ORB-SLAM2 + REMODE with USB camera
+
+## REMODE launch file
+
+* Same calibration parameter as orb-slam 2 yaml
+* Add `<remap from="/svo/dense_input" to="/ORB/DenseInput"/>`
+
+```sh
+roscore
+
+roslaunch usb_cam usb_cam-test.launch
+
+rosrun ORB_SLAM2 Mono PATH_TO_ORIGINAL_VOCABULARY myCam.yaml
+
+roslaunch rpg_open_remode myCam.launch
+
+rosrun rviz rviz -d $MY_CATKIN_WORKSPACE/src/rpg_open_remode/open_remode.rviz
+```
