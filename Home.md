@@ -64,7 +64,7 @@ roscore
 
 roslaunch usb_cam usb_cam-test.launch
 
-rosrun camera_calibration cameracalibrator.py --size 8x6 --square 0.035 image:=/usb_cam/image_raw camera:=/usb_cam
+rosrun camera_calibration cameracalibrator.py --size 7x5 --square 0.03 image:=/usb_cam/image_raw camera:=/usb_cam
 ```
 
 # [Build ORB-SLAM2](https://github.com/B10215037/ORB_SLAM2#ros-optional)
