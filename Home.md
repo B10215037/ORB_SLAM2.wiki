@@ -57,6 +57,8 @@ sudo apt-get install v4l-utils
 
 ## [Run calibration](https://www.jianshu.com/p/dbf39b9e4617)
 
+* [Calibration chessboard (A4).pdf](https://github.com/artoolkit/artoolkit5/blob/master/doc/patterns/Calibration%20chessboard%20(A4).pdf)
+
 ```sh
 roscore
 
