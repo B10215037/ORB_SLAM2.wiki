@@ -7,8 +7,8 @@ sudo apt-key adv --keyserver hkp://ha.pool.sks-keyservers.net:80 --recv-key 421C
 sudo apt update
 sudo apt install ros-melodic-desktop-full
 rosdep update
-echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc
-source ~/.bashrc
+# echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc
+# source ~/.bashrc
 sudo apt install python-rosinstall python-rosinstall-generator python-wstool build-essential
 ```
 
@@ -39,7 +39,7 @@ cmake --build .
 mkdir -p $MY_CATKIN_WORKSPACE/src
 cd $MY_CATKIN_WORKSPACE
 catkin_make
-echo "source $MY_CATKIN_WORKSPACE/devel/setup.bash" >> ~/.bashrc
+echo "source \$MY_CATKIN_WORKSPACE/devel/setup.bash" >> ~/.bashrc
 ```
 
 # [(Optional) Build usb_cam](https://www.jianshu.com/p/dbf39b9e4617)
@@ -75,7 +75,6 @@ git clone https://github.com/B10215037/ORB_SLAM2.git
 cd ORB_SLAM2
 chmod +x build.sh
 ./build.sh
-# echo "export ROS_PACKAGE_PATH=\${ROS_PACKAGE_PATH}:$MY_CATKIN_WORKSPACE/src/ORB_SLAM2/Examples/ROS" >> ~/.bashrc
 chmod +x build_ros.sh
 ./build_ros.sh
 ```
@@ -181,7 +180,7 @@ make
 cd $MY_WORKSPACE/rpg_open_remode
 wget http://rpg.ifi.uzh.ch/datasets/remode_test_data.zip
 unzip remode_test_data.zip
-export RMD_TEST_DATA_PATH=$MY_WORKSPACE/rpg_open_remode/test_data
+echo "export RMD_TEST_DATA_PATH=\$MY_WORKSPACE/rpg_open_remode/test_data"  >> ~/.bashrc
 cd $MY_WORKSPACE/rpg_open_remode/bin
 ./dataset_main
 ```
