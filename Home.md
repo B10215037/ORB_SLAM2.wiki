@@ -242,7 +242,7 @@ cd $MY_WORKSPACE/rpg_open_remode/bin
 
 ```sh
 cd $MY_CATKIN_WORKSPACE/src
-git clone https://github.com/ayushgaud/rpg_open_remode
+git clone https://github.com/ayushgaud/rpg_open_remode.git
 cd ..
 source devel/setup.sh
 catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
