@@ -55,6 +55,31 @@ make
 sudo apt-get install v4l-utils
 ```
 
+# [(Optional) Build gscam](https://github.com/ros-drivers/gscam)
+
+```sh
+sudo apt-get install gstreamer1.0-tools libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev
+cd $MY_CATKIN_WORKSPACE/src
+git clone https://github.com/ros-drivers/gscam.git
+cd ..
+catkin_make pkg:=gscam
+```
+## [Run gscam](http://wiki.ros.org/gscam)
+
+```sh
+roscd gscam
+mkdir launch
+cd launch
+```
+
+* Create launch file
+
+```sh
+roscore
+
+roslaunch gscam XXX.launch
+```
+
 ## [Run calibration](https://www.jianshu.com/p/dbf39b9e4617)
 
 * [Calibration chessboard (A4).pdf](https://github.com/artoolkit/artoolkit5/blob/master/doc/patterns/Calibration%20chessboard%20(A4).pdf)
