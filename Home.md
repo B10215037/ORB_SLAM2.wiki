@@ -72,7 +72,35 @@ mkdir launch
 cd launch
 ```
 
-* Create launch file
+* Create launch file, ex:
+
+```xml
+<launch>
+  <!-- Set this to your camera's name -->
+  <arg name="cam_name" value="my_cam" />
+
+  <!-- Start the GSCAM node -->
+  <env name="GSCAM_CONFIG" value="rtspsrc location=rtsp://USERNAME:PASSWORD@IP:PORT latency=10 ! rtph264depay ! decodebin ! videoconvert" />
+  <node pkg="gscam" type="gscam" name="$(arg cam_name)">
+    <param name="camera_name" value="$(arg cam_name)" />
+    <!-- <param name="camera_info_url" value="package://localcam/calibrations/NAME.yaml" /> -->
+    <remap from="camera/image_raw" to="$(arg cam_name)/image_raw" />
+  </node>
+
+  <!-- Provide rectification -->
+  <!-- <node pkg="image_proc" type="image_proc" name="ip_cam_image_proc" ns="$(arg cam_name)" /> -->
+
+  <!-- View the raw and rectified output -->
+  <!-- <node pkg="image_view" type="image_view" name="my_cam_view" >
+    <remap from="image" to="$(arg cam_name)/image_raw" />
+  </node> -->
+    
+  <!-- <node pkg="image_view" type="image_view" name="my_cam_view_rect" >
+    <remap from="image" to="/$(arg cam_name)/image_rect_color" />
+  </node> -->
+</launch>
+
+```
 
 ```sh
 roscore
@@ -230,9 +258,10 @@ catkin_make -DGTEST_ROOT=$MY_WORKSPACE/googletest/install
 ```sh
 roscore
 
-roslaunch usb_cam usb_cam-test.launch
+# roslaunch usb_cam usb_cam-test.launch
+roslaunch gscam rtsp.launch
 
-rosrun ORB_SLAM2 Mono PATH_TO_ORIGINAL_VOCABULARY myCam.yaml
+rosrun ORB_SLAM2 Mono $MY_CATKIN_WORKSPACE/src/ORB_SLAM2/Vocabulary/ORBvoc.bin $MY_CATKIN_WORKSPACE/src/ORB_SLAM2/myCam.yaml
 
 roslaunch rpg_open_remode myCam.launch
 
